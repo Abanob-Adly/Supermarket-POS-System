@@ -383,12 +383,10 @@ public class Main {
             Sale sale = new Sale(0, new Date(), currentUser.getUserId(), totalAmount);
 
             if (saleDAO.createSale(sale, cart)) {
-                System.out.println("Sale completed successfully!");
-
-                System.out.println("Ready for next customer...");
-
+                System.out.println("✅ Sale completed successfully!");
+                printFancyReceipt(0, totalAmount, cart);
             } else {
-                System.out.println("CRITICAL ERROR: Sale transaction failed.");
+                System.out.println("❌ CRITICAL ERROR: Sale transaction failed.");
             }
         } else {
             System.out.println("Sale canceled by user.");
@@ -414,6 +412,31 @@ public class Main {
                 System.out.print("Invalid input. Please enter a number (e.g., 5.0): ");
             }
         }
+    }
+    public static void printFancyReceipt(int saleId, double total, List<SaleItem> items) {
+        System.out.println("\n");
+        System.out.println("=========================================");
+        System.out.println("       SUPERMARKET POS SYSTEM      ");
+        System.out.println("=========================================");
+        System.out.printf(" Sale ID: %-10d\n", saleId);
+        System.out.printf(" Date:    %-20s\n", new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm").format(new java.util.Date()));
+        System.out.println("-----------------------------------------");
+        System.out.printf(" %-20s | %-5s | %-8s\n", "ITEM", "QTY", "PRICE");
+        System.out.println("-----------------------------------------");
+
+        for (SaleItem item : items) {
+            System.out.printf(" %-20s | %-5d | $%-8.2f\n",
+                    "Product #" + item.getProductId(),
+                    item.getQuantity(),
+                    item.getPriceAtSale() * item.getQuantity());
+        }
+
+        System.out.println("-----------------------------------------");
+        System.out.printf(" TOTAL AMOUNT:        $%-10.2f\n", total);
+        System.out.println("=========================================");
+        System.out.println("       THANK YOU FOR VISITING      ");
+        System.out.println("=========================================");
+        System.out.println("\n");
     }
 
 }
